@@ -1,3 +1,5 @@
+import portraitImage from '../assets/portrait.webp';
+
 export const profile = {
 	name: 'Katherine Davey',
 	role: 'Test Automation Engineer',
@@ -7,8 +9,12 @@ export const profile = {
 
 	// The PDF lives in public/; this is its path on the site.
 	resumePdf: '/Katherine_Davey_CV.pdf',
-	// Leave out or set to undefined to show a placeholder block instead.
-	portrait: undefined as string | undefined,
+	// Shown on Home and About Me. To change it, replace src/assets/portrait.webp
+	// (or import a different file above). Set to undefined for a placeholder.
+	portrait: portraitImage as ImageMetadata | undefined,
+	// Describes the picture for screen readers and if it fails to load.
+	portraitAlt:
+		'Illustration of Katherine at her desk, coding on a laptop, surrounded by a Raspberry Pi, an Arduino board, a robot arm and books on resilient systems, data infrastructure and user experience.',
 
 	contact: {
 		email: 'daveykei03@gmail.com',

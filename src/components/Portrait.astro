@@ -1,10 +1,18 @@
 ---
+import { Image } from 'astro:assets';
 import { profile } from '../data/profile';
 ---
 
 {
 	profile.portrait ? (
-		<img class="portrait" src={profile.portrait} alt={`Portrait of ${profile.name}`} />
+		<Image
+			class="portrait"
+			src={profile.portrait}
+			alt={profile.portraitAlt}
+			widths={[400, 800]}
+			sizes="(max-width: 440px) calc(100vw - 48px), 400px"
+			loading="eager"
+		/>
 	) : (
 		<div class="portrait placeholder">[Portrait photo]</div>
 	)
@@ -13,13 +21,16 @@ import { profile } from '../data/profile';
 <style>
 	.portrait {
 		flex: 1 1 280px;
+		max-width: 400px;
+		width: 100%;
+		height: auto;
+		border-radius: var(--radius-lg);
+	}
+
+	/* The stand-in block keeps a tall photo shape. */
+	.placeholder {
 		max-width: 360px;
 		aspect-ratio: 4 / 5;
-		object-fit: cover;
-		border-radius: var(--radius-lg);
 		padding: 20px;
-	}
-	img.portrait {
-		padding: 0;
 	}
 </style>

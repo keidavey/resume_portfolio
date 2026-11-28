@@ -13,7 +13,7 @@ Colours, fonts and spacing are tokens in `src/styles/global.css`: a white page, 
 | Intro lines on My Work / Projects / Blog | `workIntro`, `projectsIntro`, `blogIntro` in `profile.ts` |
 | My Work (jobs)                        | `src/data/jobs.json` (see below)                           |
 | The downloadable résumé               | Put the PDF in `public/` and set `resumePdf` in `profile.ts` |
-| Your portrait                         | Put an image in `public/` and set `portrait` in `profile.ts` (e.g. `'/portrait.jpg'`) |
+| Your portrait                         | Replace `src/assets/portrait.webp` (and update `portraitAlt` in `profile.ts`) |
 | My Projects                           | Markdown files in `src/content/projects/` (see below)      |
 | Blog posts                            | Markdown files in `src/content/blog/` (see below)          |
 | Colours and fonts                     | `src/styles/global.css`                                    |
