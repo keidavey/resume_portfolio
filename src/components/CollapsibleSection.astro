@@ -1,0 +1,103 @@
+---
+export interface Props {
+	title: string;
+	/** Shown next to the title, e.g. the number of entries. */
+	count?: number;
+	/** Start unfolded. */
+	open?: boolean;
+	id?: string;
+}
+
+const { title, count, open = true, id } = Astro.props;
+---
+
+<details class="collapsible" open={open} id={id}>
+	<summary>
+		<h2 class="section-title">
+			{title}
+			{count !== undefined && <span class="count">{count}</span>}
+		</h2>
+		<svg
+			class="chevron"
+			width="20"
+			height="20"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			aria-hidden="true"
+		>
+			<path d="M6 9l6 6 6-6"></path>
+		</svg>
+	</summary>
+	<div class="content">
+		<slot />
+	</div>
+</details>
+
+<style>
+	.collapsible {
+		border-top: 1px solid var(--border);
+	}
+	.collapsible:last-of-type {
+		border-bottom: 1px solid var(--border);
+	}
+
+	summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		min-height: 44px;
+		padding-block: 24px;
+		cursor: pointer;
+		list-style: none;
+	}
+	/* Hide the browser's own triangle; the chevron replaces it. */
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	summary:hover .section-title,
+	summary:hover .chevron {
+		color: var(--accent-text);
+	}
+	summary:focus-visible {
+		outline: 2px solid var(--accent-text);
+		outline-offset: 4px;
+	}
+
+	.count {
+		margin-left: 10px;
+		font: var(--text-label);
+		letter-spacing: 0.14em;
+		color: var(--ink-muted);
+		vertical-align: middle;
+	}
+
+	.chevron {
+		flex: none;
+		color: var(--ink-muted);
+		transition: transform 0.2s ease;
+	}
+	.collapsible[open] .chevron {
+		transform: rotate(180deg);
+	}
+
+	.content {
+		padding-bottom: 32px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.chevron {
+			transition: none;
+		}
+	}
+
+	@media print {
+		.chevron {
+			display: none;
+		}
+	}
+</style>

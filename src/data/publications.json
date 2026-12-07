@@ -1,0 +1,39 @@
+{
+	"publications": [
+		{
+			"title": "Feasibility of Integrating Wearable Devices and Ecological Momentary Assessment for Real-Time Environmental Exposure Estimation: Proof-of-Concept Study",
+			"authors": "Ramjan S, Blum M, Tseng RY, Davey K, Shereen AD, Nomura Y",
+			"venue": "JMIR Form Res, 10:e86615",
+			"year": 2026,
+			"url": "https://doi.org/10.2196/86615"
+		},
+		{
+			"title": "Prenatal Heat and Air Pollution Exposure Alter Progesterone and Child Behavior: A Longitudinal Study",
+			"authors": "Nomura Y, Ramjan S, Wang A, Blum M, Brabander C, DeIngeniis D, Davey K, Bailey R, Hinton V, Sheffield P"
+		},
+		{
+			"title": "Psychological Effects of COVID-19 on Pregnant Women and New Mothers Living in a US Hotspot",
+			"authors": "Nomura Y, Kittler P, Taveras S, Sie SY, Nelson E, Davey K, Kaushal R, Rajendran K, Gordon A, Shereen D, et al.",
+			"venue": "Europe PMC preprint",
+			"url": "https://europepmc.org/article/ppr/ppr368725"
+		},
+		{
+			"title": "Influence of in-utero exposure to maternal depression and natural disaster-related stress on infant temperament at 6 months: The children of Superstorm Sandy",
+			"authors": "Nomura Y, Davey K, Pehme PM, Finik J, Glover V, Zhang W, Huang Y, Buthmann J, Dana K, Yoshida S, Tsuchiya KJ, Li X, Ham J",
+			"venue": "Infant Mental Health Journal, 40(2), 204–216",
+			"url": "https://doi.org/10.1002/imhj.21766"
+		},
+		{
+			"title": "Infant Temperament: Repercussions of Superstorm Sandy-Related Maternal Stress",
+			"authors": "Buthmann J, Ham J, Davey K, Finik J, Dana K, Pehme P, Zhang W, Glover V, Nomura Y",
+			"venue": "Child Psychiatry and Human Development, 50(1), 150–162",
+			"url": "https://doi.org/10.1007/s10578-018-0828-2"
+		},
+		{
+			"title": "Prenatal exposure to disaster-related traumatic stress and developmental trajectories of temperament in early childhood: Superstorm Sandy pregnancy study",
+			"authors": "Zhang W, Rajendran K, Ham J, Finik J, Buthmann J, Davey K, ... Nomura Y",
+			"venue": "Journal of Affective Disorders, 234, 335–345",
+			"url": "https://doi.org/10.1016/j.jad.2018.02.067"
+		}
+	]
+}

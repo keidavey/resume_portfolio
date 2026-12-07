@@ -1,0 +1,81 @@
+---
+import type { Publication } from '../data/publication';
+import { profile } from '../data/profile';
+
+export interface Props {
+	publication: Publication;
+}
+
+const { publication } = Astro.props;
+const { title, authors, venue, year, url } = publication;
+
+// Bold your own name in the author list, e.g. "Davey K" or "Davey, K.".
+const surname = profile.name.split(' ').at(-1) ?? '';
+const escaped = surname.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const parts = surname ? authors.split(new RegExp(`(${escaped},?\\s*[A-Z]{0,3}\\.?)`)) : [authors];
+const details = [venue, year].filter(Boolean).join(' · ');
+---
+
+<article>
+	<h3>
+		{
+			url ? (
+				<a href={url} target="_blank" rel="noopener">
+					{title} <span aria-hidden="true">↗</span>
+				</a>
+			) : (
+				title
+			)
+		}
+	</h3>
+	<p class="authors">
+		{parts.map((part, index) => (index % 2 === 1 ? <strong>{part}</strong> : part))}
+	</p>
+	{details && <p class="venue">{details}</p>}
+</article>
+
+<style>
+	article {
+		padding: 24px 0;
+		border-top: 1px solid var(--border);
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		max-width: 880px;
+	}
+	article:first-child {
+		border-top: 0;
+		padding-top: 0;
+	}
+
+	h3 {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-weight: 500;
+		font-size: 20px;
+		line-height: 28px;
+	}
+	h3 a {
+		color: var(--ink);
+		text-decoration: none;
+	}
+	h3 a:hover {
+		color: var(--accent-text);
+	}
+	h3 span {
+		color: var(--accent-text);
+		font-size: 0.85em;
+	}
+
+	p {
+		margin: 0;
+		color: var(--ink-muted);
+	}
+	.authors strong {
+		color: var(--ink);
+		font-weight: 700;
+	}
+	.venue {
+		font-style: italic;
+	}
+</style>

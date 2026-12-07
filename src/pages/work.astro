@@ -1,24 +1,39 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import CollapsibleSection from '../components/CollapsibleSection.astro';
 import DownloadButton from '../components/DownloadButton.astro';
 import ExperienceItem from '../components/ExperienceItem.astro';
+import PublicationItem from '../components/PublicationItem.astro';
 import { jobs } from '../data/job';
 import { profile } from '../data/profile';
+import { publications } from '../data/publication';
 ---
 
 <Layout title={`My Work — ${profile.name}`} current="work">
 	<section class="container intro">
 		<div class="text">
 			<div class="eyebrow">My work</div>
-			<h1 class="page-title">Experience</h1>
+			<h1 class="page-title">Experience &amp; publications</h1>
 			<p class="lead">{profile.workIntro}</p>
 		</div>
 		<DownloadButton />
 	</section>
 
-	<section class="container list">
-		{jobs.map((job) => <ExperienceItem job={job} />)}
-	</section>
+	<div class="container sections">
+		<CollapsibleSection title="Experience" count={jobs.length} id="experience">
+			{jobs.map((job) => <ExperienceItem job={job} />)}
+		</CollapsibleSection>
+
+		{
+			publications.length > 0 && (
+				<CollapsibleSection title="Publications" count={publications.length} id="publications">
+					{publications.map((publication) => (
+						<PublicationItem publication={publication} />
+					))}
+				</CollapsibleSection>
+			)
+		}
+	</div>
 </Layout>
 
 <style>
@@ -38,7 +53,7 @@ import { profile } from '../data/profile';
 		max-width: 680px;
 	}
 
-	.list {
+	.sections {
 		padding-bottom: 96px;
 	}
 </style>

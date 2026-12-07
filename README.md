@@ -12,6 +12,7 @@ Colours, fonts and spacing are tokens in `src/styles/global.css`: a white page, 
 | About Me (bio, skills, education)     | `about` in `src/data/profile.ts`                           |
 | Intro lines on My Work / Projects / Blog | `workIntro`, `projectsIntro`, `blogIntro` in `profile.ts` |
 | My Work (jobs)                        | `src/data/jobs.json` (see below)                           |
+| My Work (publications)                | `src/data/publications.json` (see below)                   |
 | The downloadable résumé               | Put the PDF in `public/` and set `resumePdf` in `profile.ts` |
 | Your portrait                         | Replace `src/assets/portrait.webp` (and update `portraitAlt` in `profile.ts`) |
 | My Projects                           | Markdown files in `src/content/projects/` (see below)      |
@@ -41,6 +42,27 @@ All jobs are in one file, `src/data/jobs.json`. Each job is one object in the `j
 
 When the site builds, `src/data/job.ts` checks every job. A missing field or a date like "Oct 2025" stops the build (and `npm run check`) with a message naming the job and the field.
 
+### Adding a publication
+
+All publications are in one file, `src/data/publications.json`. Each one is an object in the `publications` list:
+
+```json
+{
+	"title": "Infant Temperament: Repercussions of Superstorm Sandy-Related Maternal Stress",
+	"authors": "Buthmann J, Ham J, Davey K, Finik J, Nomura Y",
+	"venue": "Child Psychiatry and Human Development, 50(1), 150–162",
+	"year": 2019,
+	"url": "https://doi.org/10.1007/s10578-018-0828-2"
+}
+```
+
+- `title` and `authors` are required; `venue`, `year` and `url` are optional.
+- They appear in the order they're in the file, so put the newest first.
+- Your surname is shown in bold in each author list automatically.
+- With a `url`, the title becomes a link.
+
+`src/data/publication.ts` checks the file when the site builds, like `job.ts` does for jobs.
+
 ### Adding a project
 
 1. Copy `src/content/projects/example-project.md` to a new file, e.g. `my-app.md`. The file name becomes the page address: `/projects/my-app/`.
@@ -68,6 +90,8 @@ src/
 │   ├── NavBar.astro          menu and the Résumé PDF button
 │   ├── DownloadButton.astro  the PDF download button used everywhere
 │   ├── ExperienceItem.astro  one job on My Work
+│   ├── PublicationItem.astro one publication on My Work
+│   ├── CollapsibleSection.astro  a section that folds open and shut
 │   ├── ProjectCard.astro     one project card
 │   ├── PostRow.astro         one blog post in a list
 │   ├── Portrait.astro        your photo, or a placeholder
@@ -79,7 +103,9 @@ src/
 ├── data/
 │   ├── profile.ts            your details
 │   ├── jobs.json             your jobs (Experience section)
-│   └── job.ts                checks and sorts the jobs
+│   ├── job.ts                checks and sorts the jobs
+│   ├── publications.json     your publications
+│   └── publication.ts        checks the publications
 ├── layouts/Layout.astro      page shell: <head>, header and menu
 ├── pages/
 │   ├── index.astro           Home  →  /

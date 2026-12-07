@@ -29,8 +29,9 @@ const { job } = Astro.props;
 		padding: 32px 0;
 		border-top: 1px solid var(--border);
 	}
-	article:last-child {
-		border-bottom: 1px solid var(--border);
+	article:first-child {
+		border-top: 0;
+		padding-top: 0;
 	}
 
 	.meta {
