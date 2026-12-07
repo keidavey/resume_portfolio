@@ -67,7 +67,7 @@ All publications are in one file, `src/data/publications.json`. Each one is an o
 
 1. Copy `src/content/projects/example-project.md` to a new file, e.g. `my-app.md`. The file name becomes the page address: `/projects/my-app/`.
 2. Fill in the front matter between the `---` lines (title, summary, date, role, timeline, links). Astro checks these fields when it builds, so a typo or a missing field shows up as a clear error.
-3. Optional cover image: put it in `src/assets/projects/` and set `cover: ../../assets/projects/my-app.jpg` plus `coverAlt`. Without one, the card shows a coloured placeholder.
+3. Optional cover image: put it in `src/assets/projects/` and set `cover: ../../assets/projects/my-app.jpg` plus `coverAlt`. You can also use one of the illustrations, e.g. `cover: ../../assets/illustrations/ci-cd-pipeline.webp` (see [Images](#images)). Without one, the card shows a coloured placeholder.
 4. Write the case study below the front matter in ordinary Markdown.
 5. `order: 1` puts a project first; projects without `order` are sorted newest first. The first three also appear on the Home page.
 
@@ -79,12 +79,57 @@ All publications are in one file, `src/data/publications.json`. Each one is an o
 
 The Blog link in the menu, and the "Latest writing" section on Home, only appear once at least one post is published.
 
+## Images
+
+All images live in `src/assets/`, where Astro resizes and compresses them for each page automatically.
+
+| Path | What it is |
+| :--- | :--- |
+| `src/assets/portrait.webp` | The picture on Home and About Me (set in `profile.ts`) |
+| `src/assets/projects/` | Your own project cover images |
+| `src/assets/illustrations/` | Illustrations of you at work, with transparent backgrounds |
+
+The illustrations available:
+
+| File | Scene |
+| :--- | :--- |
+| `system-design-desk.webp` | Reviewing a system diagram at your desk |
+| `team-presentation.webp` | Presenting an architecture diagram to a team |
+| `system-architecture.webp` | Thinking through a cloud architecture diagram at a laptop |
+| `presenting-test-plan.webp` | Walking a small group through a test checklist |
+| `device-testing.webp` | Testing a connected device (Wi-Fi, Bluetooth) |
+| `soldering-hardware.webp` | Soldering a circuit board |
+| `coding-automation.webp` | Writing automation code (code, settings, CI icons) |
+| `team-walkthrough.webp` | Explaining a flow on a whiteboard to colleagues |
+| `ci-cd-pipeline.webp` | A GitHub build-test-deploy pipeline |
+| `planning-sketch.webp` | Sketching a plan on paper |
+| `monitoring-dashboard.webp` | Watching a monitoring dashboard with alerts |
+
+The last nine were cut from one 3×3 sheet, so they're smaller (about 450×320 pixels). They work well as project covers and small accents, but look soft if shown much larger.
+
+To use an image in a page or component:
+
+```astro
+---
+import { Image } from 'astro:assets';
+import pipeline from '../assets/illustrations/ci-cd-pipeline.webp';
+---
+
+<Image src={pipeline} alt="Illustration of a build, test and deploy pipeline" width={480} />
+```
+
+Always give a short `alt` text that says what the picture shows.
+
 ## How it's put together
 
 Astro has no built-in UI kit: each piece of the page is a small `.astro` component (HTML plus a little script at the top), which you can open and edit directly.
 
 ```
 src/
+├── assets/
+│   ├── portrait.webp         the picture on Home and About Me
+│   ├── illustrations/        illustrations (see Images above)
+│   └── projects/             your project cover images
 ├── components/
 │   ├── Header.astro          name + email, LinkedIn, GitHub
 │   ├── NavBar.astro          menu and the Résumé PDF button
@@ -94,7 +139,7 @@ src/
 │   ├── CollapsibleSection.astro  a section that folds open and shut
 │   ├── ProjectCard.astro     one project card
 │   ├── PostRow.astro         one blog post in a list
-│   ├── Portrait.astro        your photo, or a placeholder
+│   ├── Portrait.astro        your picture, or a placeholder
 │   └── SectionHeader.astro   red label + heading + "All …" link
 ├── content/
 │   ├── projects/             one Markdown file per project
@@ -126,7 +171,7 @@ Built-in Astro features used here:
 - **Layouts and `<slot />`**: every page is wrapped in `Layout.astro`.
 - **Content collections**: `src/content.config.ts` turns the Markdown files into typed data.
 - **`getStaticPaths()`**: `projects/[slug].astro` and `blog/[slug].astro` generate one page per project or post at build time.
-- **`<Image>`** from `astro:assets`: project covers are resized and optimised automatically (on Vercel through its image service).
+- **`<Image>`** from `astro:assets`: your portrait, illustrations and project covers are resized and optimised automatically (on Vercel through its image service).
 
 ## Commands
 
