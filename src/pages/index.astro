@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import DownloadButton from '../components/DownloadButton.astro';
 import Portrait from '../components/Portrait.astro';
 import PostRow from '../components/PostRow.astro';
 import ProjectCard from '../components/ProjectCard.astro';
@@ -17,13 +16,13 @@ const latestPosts = (await getPosts()).slice(0, 2);
 <Layout title={`${profile.name} — ${profile.role}`} current="home">
 	<section class="container hero">
 		<div class="intro">
-			<div class="eyebrow">{profile.role} · {profile.location}</div>
 			<h1>{profile.name}</h1>
 			<p class="lead">{profile.summary}</p>
-			<div class="actions">
-				<DownloadButton />
-				<a class="btn btn-ghost" href="/projects/">See my projects</a>
-			</div>
+			<p class="lead next-steps">
+				<a href={profile.resumePdf} download>Download my résumé</a>, <a href="/about/">learn more about me</a>,
+				walk through <a href="/work/">work highlights</a>, and explore some of my
+				<a href="/projects/">recent projects</a>.
+			</p>
 		</div>
 		<Portrait />
 	</section>
@@ -94,11 +93,10 @@ const latestPosts = (await getPosts()).slice(0, 2);
 		text-transform: uppercase;
 	}
 
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 12px;
-		margin-top: 8px;
+	.next-steps a {
+		color: var(--accent-text);
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
 	.stack {
