@@ -36,7 +36,6 @@ All jobs are in one file, `src/data/jobs.json`. Each job is one object in the `j
 - Dates are "Month Year" with the month written out, e.g. "October 2025".
 - For your current job, set `end` to `"Present"` or leave it out.
 - `location` is optional.
-- Your current job also appears on the Home page, with its first highlight.
 - The order in the file doesn't matter: the site shows current jobs first, then newest first.
 - Separate jobs with a comma, and don't put a comma after the last one.
 
@@ -68,7 +67,7 @@ src/
 │   ├── Header.astro          name + email, LinkedIn, GitHub
 │   ├── NavBar.astro          menu and the Résumé PDF button
 │   ├── DownloadButton.astro  the PDF download button used everywhere
-│   ├── ExperienceItem.astro  one job (full on My Work, short on Home)
+│   ├── ExperienceItem.astro  one job on My Work
 │   ├── ProjectCard.astro     one project card
 │   ├── PostRow.astro         one blog post in a list
 │   ├── Portrait.astro        your photo, or a placeholder

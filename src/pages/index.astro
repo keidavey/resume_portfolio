@@ -2,17 +2,14 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import DownloadButton from '../components/DownloadButton.astro';
-import ExperienceItem from '../components/ExperienceItem.astro';
 import Portrait from '../components/Portrait.astro';
 import PostRow from '../components/PostRow.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import { jobs } from '../data/job';
 import { profile } from '../data/profile';
 import { getPosts } from '../utils/blog';
 import { sortProjects } from '../utils/projects';
 
-const currentJob = jobs[0];
 const featured = sortProjects(await getCollection('projects')).slice(0, 3);
 const latestPosts = (await getPosts()).slice(0, 2);
 ---
@@ -30,23 +27,6 @@ const latestPosts = (await getPosts()).slice(0, 2);
 		</div>
 		<Portrait />
 	</section>
-
-	{
-		currentJob && (
-			<section class="divided">
-				<div class="container stack">
-					<SectionHeader
-						eyebrow="Currently"
-						title="Experience"
-						link={{ href: '/work/', label: 'All experience' }}
-					/>
-					<div>
-						<ExperienceItem job={currentJob} compact />
-					</div>
-				</div>
-			</section>
-		)
-	}
 
 	{
 		featured.length > 0 && (
@@ -119,10 +99,6 @@ const latestPosts = (await getPosts()).slice(0, 2);
 		flex-wrap: wrap;
 		gap: 12px;
 		margin-top: 8px;
-	}
-
-	.divided {
-		border-top: 1px solid var(--border);
 	}
 
 	.stack {
