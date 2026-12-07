@@ -23,6 +23,12 @@ const latestPosts = (await getPosts()).slice(0, 2);
 				walk through <a href="/work/">work highlights</a>, and explore some of my
 				<a href="/projects/">recent projects</a>.
 			</p>
+			<p class="lead next-steps">
+				If your company is interested in working together, I'd love to hear from you. And if you have
+				questions, comments or feedback on any of my projects, please reach out too. You can
+				<a href={`mailto:${profile.contact.email}`}>email me</a> or connect on
+				<a href={profile.contact.linkedin} target="_blank" rel="noopener">LinkedIn</a>.
+			</p>
 		</div>
 		<Portrait />
 	</section>
